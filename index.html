@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Permintaan Maaf 🙏</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ffecd2, #fcb69f);
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      color: #d6336c;
+      font-size: 2em;
+    }
+
+    p {
+      font-size: 1.2em;
+      margin-top: 10px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .buttons button {
+      padding: 12px 20px;
+      font-size: 1.1em;
+      border: none;
+      border-radius: 20px;
+      background: #ff6699;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+      flex: 1 1 120px;
+      max-width: 200px;
+    }
+
+    .buttons button:hover {
+      background: #ff3366;
+    }
+
+    /* Responsive untuk HP */
+    @media (max-width: 480px) {
+      .buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .buttons button {
+        width: 80%;
+      }
+    }
+
+    .emoji {
+      position: absolute;
+      font-size: 2em;
+      animation: fall 5s linear infinite;
+    }
+
+    @keyframes fall {
+      from { transform: translateY(-50px); opacity: 1; }
+      to { transform: translateY(100vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🙏 Maaf ya 🙏</h1>
+  <p>Aku bener-bener minta maaf...  
+     Tolong maafin aku ya? 🥺</p>
+
+  <div class="buttons">
+    <button onclick="accept()">Maafin 😇</button>
+    <button onclick="reject()">Nggak Maafin 😢</button>
+  </div>
+
+  <!-- Suara efek -->
+  <audio id="happySound" src="https://www.myinstants.com/media/sounds/tuturu_1.mp3"></audio>
+  <audio id="boingSound" src="https://www.myinstants.com/media/sounds/boing.mp3"></audio>
+
+  <script>
+    function accept() {
+      // mainkan musik happy
+      const happySound = document.getElementById("happySound");
+      happySound.currentTime = 0;
+      happySound.play();
+
+      // bintang jatuh
+      for (let i = 0; i < 20; i++) {
+        let emoji = document.createElement("div");
+        emoji.className = "emoji";
+        emoji.innerHTML = "✨";
+        emoji.style.left = Math.random() * window.innerWidth + "px";
+        emoji.style.animationDuration = (3 + Math.random() * 3) + "s";
+        document.body.appendChild(emoji);
+
+        setTimeout(() => { emoji.remove(); }, 6000);
+      }
+
+      alert("Yay! Makasih udah maafin ✨😊");
+    }
+
+    function reject() {
+      // mainkan suara boing
+      const boingSound = document.getElementById("boingSound");
+      boingSound.currentTime = 0;
+      boingSound.play();
+
+      alert("Ehh... masa nggak dimaafin sih? 😭");
+    }
+  </script>
+
+</body>
+</html>
